@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetHeal: self-healing network simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>NetHeal</h1><p>Build a network, break it, and watch it find a new way.</p></header>
+<main>
+<section class="glass wide">
+  <div class="row" id="tools">
+    <button data-tool="cut" class="on">Cut or repair cable</button><button data-tool="add">Add router</button><button data-tool="cable">Draw cable</button><button data-tool="remove">Remove router</button><button data-tool="src">Set source</button><button data-tool="dst">Set destination</button>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+  <svg id="net" viewBox="0 0 600 420" role="img" aria-label="Network of routers and cables"></svg>
+</section>
+<section class="glass">
+  <h2>Controls</h2>
+  <div class="row"><button id="ls" class="on">Dijkstra</button><button id="dv">Distance Vector</button></div>
+  <label><input type="checkbox" id="poison"> Poisoned reverse (Distance Vector)</label>
+  <label>Packets per second <input type="range" id="rate" min="0" max="15" value="3"></label>
+  <label>Random loss per hop (%) <input type="range" id="loss" min="0" max="20" value="0"></label>
+  <div class="row"><button id="pause">Pause</button><button id="clear">Reset results</button><button id="mesh">Mesh network</button><button id="line">Count-to-infinity demo</button></div>
+</section>
+<section class="glass">
+  <h2 id="tt"></h2>
+  <table><thead><tr><th>To</th><th>Next hop</th><th>Cost</th></tr></thead><tbody id="table"></tbody></table>
+</section>
+<section class="glass wide">
+  <h2>Results compared</h2>
+  <table><thead><tr><th>Measure</th><th>Dijkstra</th><th>Distance Vector</th></tr></thead><tbody id="stats"></tbody></table>
+</section>
+<section class="glass wide">
+  <h2>AI network engineer (LLM)</h2>
+  <label>Gemini API key (kept only until you close this page)<input type="password" id="key" autocomplete="off"></label>
+  <label>Model<input id="model" value="gemini-3.8-flash"></label>
+  <label>Order or question<input id="ask" placeholder="Cut the cable between A and B"></label>
+  <div class="row"><button id="send">Ask AI</button><button id="diagnose">Diagnose network</button></div>
+  <p id="answer" aria-live="polite"></p>
+</section>
+</main>
+<script src="script.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>
